@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MQTT Test</title>
+    <script src="https://unpkg.com/mqtt@5.14.1/dist/mqtt.min.js"></script>
+    <link rel="stylesheet" href="style/main.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>MQTT 消息发送器</h1>
+
+        <div class="main-content">
+            <!-- 消息输入区域 -->
+            <div class="input-section">
+                <h3>发送消息</h3>
+                <div class="input-group">
+                    <label for="messageInput">消息内容:</label>
+                    <input type="text" id="messageInput" placeholder="输入要发送的消息..." />
+                </div>
+                <button id="sendBtn" class="send-button">发送消息</button>
+            </div>
+
+            <!-- 日志显示区域 -->
+            <div class="log-section">
+                <h3>消息日志</h3>
+                <div id="logBox" class="log-box">
+                    <div class="log-entry info">
+                        <span class="timestamp">[2025-10-09 11:45:00]</span>
+                        <span class="message">系统启动完成</span>
+                    </div>
+                    <div class="log-entry success">
+                        <span class="timestamp">[2025-10-09 11:45:01]</span>
+                        <span class="message">准备发送消息...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/mqtt.js"></script>
+</body>
+
+</html>

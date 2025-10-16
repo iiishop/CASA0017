@@ -1,0 +1,323 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #0d1117 0%, #21262d 50%, #161b22 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #f0f6fc;
+}
+
+/* 容器样式 */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(33, 38, 45, 0.95);
+    border: 1px solid #30363d;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+/* 标题样式 */
+h1 {
+    text-align: center;
+    color: #f0f6fc;
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+    background: linear-gradient(45deg, #58a6ff, #79c0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+h3 {
+    color: #e6edf3;
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #30363d;
+    padding-bottom: 10px;
+}
+
+/* 主要内容区域 */
+.main-content {
+    display: grid;
+    gap: 30px;
+}
+
+/* 输入区域样式 */
+.input-section {
+    background: #161b22;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #30363d;
+    transition: all 0.3s ease;
+}
+
+.input-section:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-color: #484f58;
+    transform: translateY(-2px);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e6edf3;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #30363d;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #0d1117;
+    color: #f0f6fc;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #58a6ff;
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.input-group input::placeholder {
+    color: #7d8590;
+}
+
+/* 发送按钮样式 */
+.send-button {
+    width: 100%;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #238636, #2ea043);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.send-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(46, 160, 67, 0.4);
+    background: linear-gradient(45deg, #2ea043, #3fb950);
+}
+
+.send-button:active {
+    transform: translateY(0);
+}
+
+.send-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.send-button:hover::before {
+    left: 100%;
+}
+
+/* 日志区域样式 */
+.log-section {
+    background: #161b22;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #30363d;
+}
+
+.log-box {
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 10px;
+    padding: 20px;
+    height: 300px;
+    overflow-y: auto;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* 自定义滚动条 */
+.log-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.log-box::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.log-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.log-box::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 日志条目样式 */
+.log-entry {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 4px solid;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.log-entry.info {
+    background: rgba(88, 166, 255, 0.1);
+    border-left-color: #58a6ff;
+    color: #79c0ff;
+}
+
+.log-entry.success {
+    background: rgba(46, 160, 67, 0.1);
+    border-left-color: #3fb950;
+    color: #56d364;
+}
+
+.log-entry.warning {
+    background: rgba(187, 128, 9, 0.1);
+    border-left-color: #d29922;
+    color: #e3b341;
+}
+
+.log-entry.error {
+    background: rgba(248, 81, 73, 0.1);
+    border-left-color: #f85149;
+    color: #ff7b72;
+}
+
+.timestamp {
+    color: #7d8590;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.message {
+    color: inherit;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .input-section,
+    .log-section {
+        padding: 20px;
+    }
+
+    .log-box {
+        height: 250px;
+    }
+
+    .send-button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .log-box {
+        height: 200px;
+        font-size: 0.8rem;
+    }
+}
+
+/* 聚焦状态的可访问性 */
+.send-button:focus {
+    outline: 2px solid #58a6ff;
+    outline-offset: 2px;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+}
+
+/* 加载动画（可选） */
+.loading {
+    position: relative;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
